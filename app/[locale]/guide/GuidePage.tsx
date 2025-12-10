@@ -147,195 +147,9 @@ const chapterIds = [
   "14-tooling",
   "15-miscellaneous",
   "16-resources",
-];
+] as const;
 
-// Content is kept in Swedish for now - full translation would require separate content files
-// This demonstrates the UI translation capability
-const chapterContent: Record<string, string> = {
-  "00-introduction": `# Prompt Engineering Guide - Introduktion
-
-**Lästid:** 6 minuter
-
-## Välkommen till Kodagents guide för generativ AI och prompt engineering!
-
-Generativ AI är världens hetaste buzzword, och vi har sammanställt en omfattande guide för hur man använder den effektivt. Denna guide är anpassad för både nybörjare och erfarna användare, vilket gör den till den perfekta startpunkten oavsett din bakgrund inom generativ AI och prompt engineering.
-
-## Varför prompt engineering?
-
-Att behärska prompt engineering är skillnaden mellan att få medelmåttiga resultat och att verkligen utnyttja AI:s fulla potential. Med rätt tekniker kan du:
-- Spara timmar varje vecka på repetitiva uppgifter
-- Få mer precisa och användbara svar
-- Undvika vanliga fallgropar och begränsningar
-
-Har du frågor eller feedback? Kontakta oss på kontakt@kodagent.se`,
-
-  "01-basics": `# Grundguide - Generativ AI och Prompt Engineering
-
-Denna guide introducerar **prompt engineering**, en grundläggande färdighet för att arbeta med generativa AI-modeller.
-
-## Vad är generativ AI?
-
-AI är teknik där maskiner utför uppgifter som kräver mänsklig intelligens.
-
-### Vad är prompt engineering?
-
-Processen att skapa och förfina prompter för att förbättra prestandan hos generativa AI-modeller.`,
-
-  "02-applications": `# Tillämpningar - Praktiska användningar
-
-Detta avsnitt visar hur man effektivt kan utnyttja LLM:er i det dagliga arbetsflödet.
-
-## Skriva e-post
-
-AI kan utforma olika typer av e-post och sammanfatta långa meddelanden.
-
-## Kodassistans
-
-- Kodgenerering
-- Kommentering och omformatering
-- Felsökning
-- Optimera kod`,
-
-  "03-intermediate": `# Mellanliggande Prompt-tekniker
-
-## Chain-of-Thought Prompting
-
-Chain-of-Thought (CoT) Prompting förbättrar resonemangsförmågan genom att inkorporera logiska steg i prompten.
-
-## Self-Consistency
-
-Self-consistency ställer samma prompt till en modell flera gånger och tar majoritetsresultatet.`,
-
-  "04-advanced": `# Avancerade Prompt-tekniker
-
-## Zero-Shot-tekniker
-
-### Kontrastiv Prompting
-
-Använder både positiva och negativa exempel för att vägleda modellen.
-
-## Tree-of-Thought (ToT)
-
-Utforskar flera resonemangsvägar samtidigt innan ett slutligt svar väljs.`,
-
-  "05-reliability": `# Tillförlitlighet - Förbättra LLM-noggrannhet
-
-## Kalibrering av LLM:er
-
-Kalibrering säkerställer att modellens konfidensgrad matchar dess faktiska precision.
-
-## Prompt-avbiasering
-
-Tekniker för att minska bias i AI-svar.`,
-
-  "06-prompt-hacking": `# Prompt-hackning - Säkerhet och försvar
-
-## Prompt-injektion
-
-En attack där användaren manipulerar AI:n att ignorera sina ursprungliga instruktioner.
-
-## Defensiva tekniker
-
-- Instruction Defense
-- Sandwich Defense
-- XML-tagging`,
-
-  "07-image-prompting": `# Bildprompter - Text-till-bild-generering
-
-## Grundläggande bildprompter
-
-En bra bildprompt innehåller:
-1. Ämne
-2. Stil
-3. Detaljer
-4. Belysning
-5. Komposition`,
-
-  "08-new-techniques": `# Nya tekniker - Banbrytande metoder
-
-## Code Prompting
-
-Använder kod som ett mellanlager för resonemang.
-
-## Logic-of-Thought
-
-En teknik som använder formell logik för resonemang.`,
-
-  "09-models": `# Modeller - Översikt av stora språkmodeller
-
-## OpenAI-modeller
-
-- GPT-4o
-- o1 (Reasoning Model)
-
-## Anthropic Claude
-
-- Claude 3.5 Sonnet
-- Claude 3 Opus`,
-
-  "10-rag": `# RAG - Retrieval-Augmented Generation
-
-## Vad är RAG?
-
-RAG kombinerar två komponenter:
-1. Retriever: Hämtar relevant information
-2. Generator: LLM som genererar svar`,
-
-  "11-agents": `# Agenter - LLM:er som verktygsanvändare
-
-## Vad är AI-agenter?
-
-AI-agenter är system där LLM:er tar emot uppgifter, planerar handlingar, använder verktyg och itererar.
-
-## ReAct
-
-ReAct kombinerar Reasoning och Acting i en loop.`,
-
-  "12-prompt-tuning": `# Prompt-tuning - Gradientbaserad optimering
-
-## Vad är Prompt-tuning?
-
-Prompt-tuning tränar "mjuka" prompter (vektorer) istället för att skriva textprompter.`,
-
-  "13-language-model-inversion": `# Språkmodell-inversion
-
-## Vad är Språkmodell-inversion?
-
-Processen att ta reda på vilken prompt som genererade ett visst utdata.`,
-
-  "14-tooling": `# Verktyg - Prompt engineering-verktyg och IDE:er
-
-## LangChain
-
-Ett ramverk för att bygga applikationer med LLM:er.
-
-## Dust
-
-En plattform för att bygga och distribuera LLM-applikationer.`,
-
-  "15-miscellaneous": `# Övrigt - Ytterligare ämnen
-
-## Detektera AI-genererad text
-
-Tekniker för att identifiera AI-genererat innehåll.
-
-## Musikgenerering
-
-Verktyg för text-till-musik.`,
-
-  "16-resources": `# Resurser - Bibliografi och verktyg
-
-## Akademiska artiklar
-
-- Chain-of-Thought Prompting
-- Self-Consistency
-- ReAct
-- Tree-of-Thought
-
-## Kontakta oss
-
-Har du frågor? Kontakta oss på kontakt@kodagent.se`,
-};
+type ChapterId = (typeof chapterIds)[number];
 
 function DifficultyBadge({
   level,
@@ -392,10 +206,11 @@ export default function GuidePage({
   dict: Dictionary;
   locale: Locale;
 }) {
-  const [activeChapter, setActiveChapter] = useState("00-introduction");
+  const [activeChapter, setActiveChapter] =
+    useState<ChapterId>("00-introduction");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const currentChapterIndex = chapterIds.indexOf(activeChapter);
+  const currentChapterIndex = chapterIds.indexOf(activeChapter as ChapterId);
   const prevChapterId =
     currentChapterIndex > 0 ? chapterIds[currentChapterIndex - 1] : null;
   const nextChapterId =
@@ -419,9 +234,17 @@ export default function GuidePage({
     ];
   };
 
+  const getChapterContent = (id: string) => {
+    const contentKey = id as keyof typeof dict.guide.content;
+    return dict.guide.content?.[contentKey] || "Content not found.";
+  };
+
   const markdownComponents: Components = {
     pre: ({ children }) => (
-      <PreBlock copyLabel="Kopiera" copiedLabel="Kopierad!">
+      <PreBlock
+        copyLabel={dict.guide.copyCode}
+        copiedLabel={dict.guide.codeCopied}
+      >
         {children}
       </PreBlock>
     ),
@@ -607,7 +430,7 @@ export default function GuidePage({
                 remarkPlugins={[remarkGfm]}
                 components={markdownComponents}
               >
-                {chapterContent[activeChapter] || "Content not found."}
+                {getChapterContent(activeChapter)}
               </ReactMarkdown>
             </div>
           </article>
