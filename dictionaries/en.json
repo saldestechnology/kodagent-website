@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "title": "Kodagent - AI Speed. Swedish Accountability.",
+    "titleTemplate": "%s | Kodagent",
+    "description": "The antidote to vibe coding chaos. 30+ specialized AI agents backed by a Swedish senior developer who actually reads the code.",
+    "guideTitle": "Prompt Engineering Guide",
+    "guideDescription": "Comprehensive prompt engineering guide. Learn to use AI effectively with techniques from basics to advanced methods."
+  },
+  "nav": {
+    "theTrap": "The Trap",
+    "theSolution": "The Solution",
+    "theBook": "The Book",
+    "guide": "Guide",
+    "pricing": "Pricing",
+    "getAccess": "Get Access",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to main content"
+  },
+  "hero": {
+    "headline1": "AI Speed.",
+    "headline2": "Swedish",
+    "headline3": "Accountability.",
+    "description": "The antidote to vibe coding chaos. We provide the Swiss-army knife of AI agents, backed by a human expert who actually reads the code.",
+    "cta": "Start Building",
+    "betaNotice": "Now accepting 5 beta clients",
+    "errorLogPath": "/logs/production_error.log",
+    "errorMessage": "TypeError: undefined is not a function",
+    "errorLocation": "at VibeCodedComponent.js:402",
+    "fixNote": "I'll fix this. - Johan",
+    "statusLabel": "Current Status",
+    "agentsOnline": "30+ Agents Online"
+  },
+  "problem": {
+    "sectionNumber": "01",
+    "sectionTitle": "The Problem",
+    "headline": "The Vibe Coding Trap",
+    "description": "AI tools like Cursor and Lovable are incredible for prototypes. But when complexity increases, the \"vibe\" breaks. You get contradictory code, \"branch chaos\", and a product you can't ship.",
+    "limitTitle": "The \"Almost Right\" Limit",
+    "limitDescription": "66% of developers spend more time fixing AI code than they saved writing it.",
+    "limitNote": "You are here",
+    "standardTitle": "The Kodagent Standard",
+    "standardDescription": "Structured evaluation. We don't just generate candidates; we verify them against enterprise standards (SAS, IKEA, Ericsson)."
+  },
+  "book": {
+    "badge": "The Manual",
+    "title": "\"Thinking With AI\"",
+    "subtitle": "How to Avoid Cognitive Offloading",
+    "description": "106 pages on calibrated reasoning. The book argues that AI tools generate candidates, but humans must evaluate them. This is the philosophy behind Kodagent.",
+    "cta": "Download Free PDF",
+    "readFirst": "Read first. Hire later.",
+    "author": "Johan Öhman Saldes",
+    "bookTitle1": "Thinking",
+    "bookTitle2": "With",
+    "bookTitle3": "AI",
+    "edition": "First Edition",
+    "theoryNote": "\"The Theory\""
+  },
+  "solution": {
+    "sectionNumber": "02",
+    "sectionTitle": "The Tool Kit",
+    "headline": "30+ Specialized Agents.",
+    "subheadline": "Managed by one expert.",
+    "statusLabel": "System Status",
+    "statusValue": "All Systems Operational",
+    "readyNote": "Ready",
+    "agents": {
+      "frontend": {
+        "title": "Frontend Architect",
+        "description": "React, Next.js, Vue. Built with accessibility (a11y) as a first principle, not an afterthought.",
+        "badge": "Style: Precision"
+      },
+      "backend": {
+        "title": "Backend Core",
+        "description": "Node.js, Go, Rust. Optimized for scale using lessons learned at IKEA and Ericsson.",
+        "badge": "Style: Robust"
+      },
+      "devops": {
+        "title": "DevOps Handler",
+        "description": "Docker, Kubernetes, Terraform. We set up the pipeline so you don't have to fight config files."
+      },
+      "qa": {
+        "title": "QA Sentry",
+        "description": "Automated testing and security scanning. Catches the bugs that 'vibe coding' misses."
+      },
+      "ecommerce": {
+        "title": "E-commerce Template",
+        "description": "Pre-built structure for high-conversion retail. Not a generic theme, a sales engine.",
+        "badge": "Ready to deploy"
+      },
+      "figma": {
+        "title": "Figma Reader",
+        "description": "Translates design files directly into component structure with pixel-perfect accuracy."
+      }
+    },
+    "humanBackup": {
+      "title": "And the Human Backup",
+      "description": "When the agents get stuck (and they will), you have direct access to a Swedish senior developer. No chatbots. No tickets into the void."
+    }
+  },
+  "pricing": {
+    "sectionNumber": "03",
+    "sectionTitle": "Investment",
+    "headline": "Simple, transparent pricing.",
+    "description": "Choose between pure access or managed support. Cancel anytime.",
+    "currencyLabel": "Currency",
+    "currency": "SEK (Swedish Krona)",
+    "perMonth": "/ month",
+    "selectPlan": "Select Plan",
+    "recommended": "Recommended",
+    "tiers": {
+      "solo": {
+        "name": "Solo",
+        "price": "2,900",
+        "description": "For self-starters who need the tools but not the hand-holding.",
+        "features": [
+          "Access to 30+ Agents",
+          "All Templates",
+          "Documentation",
+          "Community Access"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "5,900",
+        "description": "The sweet spot. Agents plus async expert support when you get stuck.",
+        "features": [
+          "Everything in Solo",
+          "Hosted Environment",
+          "Async Human Support",
+          "Code Reviews"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "price": "9,900",
+        "description": "Full peace of mind for revenue-generating businesses.",
+        "features": [
+          "Everything in Pro",
+          "Priority Support",
+          "Architecture Consulting",
+          "Emergency Fixes"
+        ]
+      }
+    }
+  },
+  "founder": {
+    "sectionNumber": "04",
+    "sectionTitle": "The Architect",
+    "quote": "\"I sell my experience so you don't have to learn the hard way.\"",
+    "bio1": "I am Johan Öhman Saldes. With 15+ years at companies like",
+    "bio2": "I've seen what breaks in production.",
+    "bio3": "As a university lecturer, I've taught hundreds of students how to code. I know exactly where beginners get stuck.",
+    "bio4": "Kodagent is my answer to the AI hype:",
+    "bio5": "Use the robots, but trust the human.",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "configComment": "// Johan.config",
+    "experience": "Experience: 15_Years;",
+    "location": "Location: Sweden;",
+    "role": "Role: Architect;",
+    "status": "Status: Online",
+    "awaitingInput": "> Awaiting Input..."
+  },
+  "footer": {
+    "tagline": "Industrial grade AI development for Swedish business.",
+    "copyright": "© 2025 Kodagent AB. Gothenburg, Sweden.",
+    "sitemap": "Sitemap",
+    "home": "Home",
+    "theBook": "The Book",
+    "promptGuide": "Prompt Guide",
+    "services": "Services",
+    "pricing": "Pricing",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Settings"
+  },
+  "guide": {
+    "title": "Prompt Guide",
+    "tip": "Tip!",
+    "tipText": "Start with the Introduction and work through the guides in order for best results.",
+    "previous": "Previous",
+    "next": "Next",
+    "difficulty": {
+      "1": "Beginner",
+      "2": "Easy",
+      "3": "Intermediate",
+      "4": "Advanced"
+    },
+    "chapters": {
+      "00-introduction": {
+        "title": "Introduction",
+        "shortTitle": "Intro",
+        "description": "Overview of the prompt engineering guide"
+      },
+      "01-basics": {
+        "title": "Basics",
+        "shortTitle": "Basics",
+        "description": "Introduction to generative AI and basic techniques"
+      },
+      "02-applications": {
+        "title": "Applications",
+        "shortTitle": "Applications",
+        "description": "Practical uses of prompt engineering"
+      },
+      "03-intermediate": {
+        "title": "Intermediate",
+        "shortTitle": "Intermediate",
+        "description": "Research-based prompt techniques"
+      },
+      "04-advanced": {
+        "title": "Advanced",
+        "shortTitle": "Advanced",
+        "description": "Advanced prompt techniques"
+      },
+      "05-reliability": {
+        "title": "Reliability",
+        "shortTitle": "Reliability",
+        "description": "Improve LLM accuracy and reliability"
+      },
+      "06-prompt-hacking": {
+        "title": "Prompt Hacking",
+        "shortTitle": "Hacking",
+        "description": "Security vulnerabilities and defenses"
+      },
+      "07-image-prompting": {
+        "title": "Image Prompting",
+        "shortTitle": "Images",
+        "description": "Text-to-image generation techniques"
+      },
+      "08-new-techniques": {
+        "title": "New Techniques",
+        "shortTitle": "New",
+        "description": "Cutting-edge prompt methods"
+      },
+      "09-models": {
+        "title": "Models",
+        "shortTitle": "Models",
+        "description": "Overview of large language models"
+      },
+      "10-rag": {
+        "title": "RAG",
+        "shortTitle": "RAG",
+        "description": "Retrieval-Augmented Generation"
+      },
+      "11-agents": {
+        "title": "Agents",
+        "shortTitle": "Agents",
+        "description": "LLMs using tools"
+      },
+      "12-prompt-tuning": {
+        "title": "Prompt Tuning",
+        "shortTitle": "Tuning",
+        "description": "Gradient-based prompt optimization"
+      },
+      "13-language-model-inversion": {
+        "title": "Model Inversion",
+        "shortTitle": "Inversion",
+        "description": "Reconstruct prompts from outputs"
+      },
+      "14-tooling": {
+        "title": "Tooling",
+        "shortTitle": "Tooling",
+        "description": "Prompt engineering tools and IDEs"
+      },
+      "15-miscellaneous": {
+        "title": "Miscellaneous",
+        "shortTitle": "Misc",
+        "description": "Additional topics"
+      },
+      "16-resources": {
+        "title": "Resources",
+        "shortTitle": "Resources",
+        "description": "Bibliography and products"
+      }
+    },
+    "footerTagline": "Prompt Engineering Guide"
+  },
+  "languageSwitcher": {
+    "label": "Select language",
+    "current": "Current language"
+  }
+}

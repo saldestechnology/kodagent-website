@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "title": "Kodagent - AI-hastighet. Svenskt ansvar.",
+    "titleTemplate": "%s | Kodagent",
+    "description": "Motgiftet mot vibe coding-kaos. 30+ specialiserade AI-agenter med stöd av en svensk senior utvecklare som faktiskt läser koden.",
+    "guideTitle": "Prompt Engineering Guide",
+    "guideDescription": "Omfattande guide för prompt engineering på svenska. Lär dig använda AI effektivt med tekniker från grunderna till avancerade metoder."
+  },
+  "nav": {
+    "theTrap": "Fällan",
+    "theSolution": "Lösningen",
+    "theBook": "Boken",
+    "guide": "Guide",
+    "pricing": "Priser",
+    "getAccess": "Få tillgång",
+    "openMenu": "Öppna meny",
+    "closeMenu": "Stäng meny",
+    "skipToContent": "Hoppa till huvudinnehåll"
+  },
+  "hero": {
+    "headline1": "AI-hastighet.",
+    "headline2": "Svenskt",
+    "headline3": "ansvar.",
+    "description": "Motgiftet mot vibe coding-kaos. Vi tillhandahåller schweizarkniven av AI-agenter, med stöd av en mänsklig expert som faktiskt läser koden.",
+    "cta": "Börja bygga",
+    "betaNotice": "Tar nu emot 5 beta-kunder",
+    "errorLogPath": "/logs/production_error.log",
+    "errorMessage": "TypeError: undefined is not a function",
+    "errorLocation": "at VibeCodedComponent.js:402",
+    "fixNote": "Jag fixar detta. - Johan",
+    "statusLabel": "Aktuell status",
+    "agentsOnline": "30+ agenter online"
+  },
+  "problem": {
+    "sectionNumber": "01",
+    "sectionTitle": "Problemet",
+    "headline": "Vibe Coding-fällan",
+    "description": "AI-verktyg som Cursor och Lovable är otroliga för prototyper. Men när komplexiteten ökar, går \"viben\" sönder. Du får motsägelsefull kod, \"branch-kaos\" och en produkt du inte kan leverera.",
+    "limitTitle": "\"Nästan rätt\"-gränsen",
+    "limitDescription": "66% av utvecklare spenderar mer tid på att fixa AI-kod än de sparade på att skriva den.",
+    "limitNote": "Du är här",
+    "standardTitle": "Kodagent-standarden",
+    "standardDescription": "Strukturerad utvärdering. Vi genererar inte bara kandidater; vi verifierar dem mot företagsstandarder (SAS, IKEA, Ericsson)."
+  },
+  "book": {
+    "badge": "Manualen",
+    "title": "\"Thinking With AI\"",
+    "subtitle": "Hur man undviker kognitiv avlastning",
+    "description": "106 sidor om kalibrerat resonerande. Boken argumenterar för att AI-verktyg genererar kandidater, men människor måste utvärdera dem. Detta är filosofin bakom Kodagent.",
+    "cta": "Ladda ner gratis PDF",
+    "readFirst": "Läs först. Anlita senare.",
+    "author": "Johan Öhman Saldes",
+    "bookTitle1": "Thinking",
+    "bookTitle2": "With",
+    "bookTitle3": "AI",
+    "edition": "Första utgåvan",
+    "theoryNote": "\"Teorin\""
+  },
+  "solution": {
+    "sectionNumber": "02",
+    "sectionTitle": "Verktygslådan",
+    "headline": "30+ specialiserade agenter.",
+    "subheadline": "Hanterade av en expert.",
+    "statusLabel": "Systemstatus",
+    "statusValue": "Alla system operativa",
+    "readyNote": "Redo",
+    "agents": {
+      "frontend": {
+        "title": "Frontend-arkitekt",
+        "description": "React, Next.js, Vue. Byggd med tillgänglighet (a11y) som första princip, inte efterhandstanke.",
+        "badge": "Stil: Precision"
+      },
+      "backend": {
+        "title": "Backend Core",
+        "description": "Node.js, Go, Rust. Optimerad för skala med lärdomar från IKEA och Ericsson.",
+        "badge": "Stil: Robust"
+      },
+      "devops": {
+        "title": "DevOps Handler",
+        "description": "Docker, Kubernetes, Terraform. Vi sätter upp pipelinen så du slipper brottas med config-filer."
+      },
+      "qa": {
+        "title": "QA Sentry",
+        "description": "Automatiserad testning och säkerhetsskanning. Fångar buggarna som 'vibe coding' missar."
+      },
+      "ecommerce": {
+        "title": "E-handelsmall",
+        "description": "Förbyggd struktur för högkonverterande retail. Inte ett generiskt tema, en säljmotor.",
+        "badge": "Redo att deploya"
+      },
+      "figma": {
+        "title": "Figma Reader",
+        "description": "Översätter designfiler direkt till komponentstruktur med pixelperfekt precision."
+      }
+    },
+    "humanBackup": {
+      "title": "Och den mänskliga backupen",
+      "description": "När agenterna fastnar (och det kommer de att göra) har du direktkontakt med en svensk senior utvecklare. Inga chatbots. Inga ärenden ut i tomma intet."
+    }
+  },
+  "pricing": {
+    "sectionNumber": "03",
+    "sectionTitle": "Investering",
+    "headline": "Enkel, transparent prissättning.",
+    "description": "Välj mellan ren åtkomst eller hanterad support. Avsluta när som helst.",
+    "currencyLabel": "Valuta",
+    "currency": "SEK (Svenska kronor)",
+    "perMonth": "/ månad",
+    "selectPlan": "Välj plan",
+    "recommended": "Rekommenderad",
+    "tiers": {
+      "solo": {
+        "name": "Solo",
+        "price": "2 900",
+        "description": "För självständiga som behöver verktygen men inte handledningen.",
+        "features": [
+          "Tillgång till 30+ agenter",
+          "Alla mallar",
+          "Dokumentation",
+          "Community-åtkomst"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "5 900",
+        "description": "Sweet spot. Agenter plus asynkron expertsupport när du fastnar.",
+        "features": [
+          "Allt i Solo",
+          "Hostad miljö",
+          "Asynkron mänsklig support",
+          "Kodgranskningar"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "price": "9 900",
+        "description": "Fullständig trygghet för intäktsgenererande företag.",
+        "features": [
+          "Allt i Pro",
+          "Prioriterad support",
+          "Arkitekturkonsultation",
+          "Akuta fixar"
+        ]
+      }
+    }
+  },
+  "founder": {
+    "sectionNumber": "04",
+    "sectionTitle": "Arkitekten",
+    "quote": "\"Jag säljer min erfarenhet så att du slipper lära dig den hårda vägen.\"",
+    "bio1": "Jag är Johan Öhman Saldes. Med 15+ år på företag som",
+    "bio2": "har jag sett vad som går sönder i produktion.",
+    "bio3": "Som universitetslärare har jag lärt hundratals studenter att koda. Jag vet exakt var nybörjare fastnar.",
+    "bio4": "Kodagent är mitt svar på AI-hypen:",
+    "bio5": "Använd robotarna, men lita på människan.",
+    "linkedin": "LinkedIn",
+    "email": "E-post",
+    "configComment": "// Johan.config",
+    "experience": "Experience: 15_Years;",
+    "location": "Location: Sweden;",
+    "role": "Role: Architect;",
+    "status": "Status: Online",
+    "awaitingInput": "> Awaiting Input..."
+  },
+  "footer": {
+    "tagline": "Industrikvalitet AI-utveckling för svensk business.",
+    "copyright": "© 2025 Kodagent AB. Göteborg, Sverige.",
+    "sitemap": "Sitemap",
+    "home": "Hem",
+    "theBook": "Boken",
+    "promptGuide": "Prompt Guide",
+    "services": "Tjänster",
+    "pricing": "Priser",
+    "legal": "Juridiskt",
+    "privacy": "Integritetspolicy",
+    "terms": "Användarvillkor",
+    "cookies": "Cookie-inställningar"
+  },
+  "guide": {
+    "title": "Prompt Guide",
+    "tip": "Tips!",
+    "tipText": "Börja med Introduktionen och arbeta dig igenom guiderna i ordning för bästa resultat.",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "difficulty": {
+      "1": "Nybörjare",
+      "2": "Lätt",
+      "3": "Mellannivå",
+      "4": "Avancerad"
+    },
+    "chapters": {
+      "00-introduction": {
+        "title": "Introduktion",
+        "shortTitle": "Intro",
+        "description": "Översikt av prompt engineering-guiden"
+      },
+      "01-basics": {
+        "title": "Grunder",
+        "shortTitle": "Grunder",
+        "description": "Introduktion till generativ AI och grundläggande tekniker"
+      },
+      "02-applications": {
+        "title": "Tillämpningar",
+        "shortTitle": "Tillämpningar",
+        "description": "Praktiska användningar av prompt engineering"
+      },
+      "03-intermediate": {
+        "title": "Mellannivå",
+        "shortTitle": "Mellan",
+        "description": "Forskningsbaserade prompt-tekniker"
+      },
+      "04-advanced": {
+        "title": "Avancerat",
+        "shortTitle": "Avancerat",
+        "description": "Avancerade prompt-tekniker"
+      },
+      "05-reliability": {
+        "title": "Tillförlitlighet",
+        "shortTitle": "Tillförlitlighet",
+        "description": "Förbättra LLM-noggrannhet och pålitlighet"
+      },
+      "06-prompt-hacking": {
+        "title": "Prompt-hackning",
+        "shortTitle": "Hackning",
+        "description": "Säkerhetssårbarheter och försvar"
+      },
+      "07-image-prompting": {
+        "title": "Bildprompter",
+        "shortTitle": "Bilder",
+        "description": "Text-till-bild-genereringstekniker"
+      },
+      "08-new-techniques": {
+        "title": "Nya tekniker",
+        "shortTitle": "Nya",
+        "description": "Banbrytande prompt-metoder"
+      },
+      "09-models": {
+        "title": "Modeller",
+        "shortTitle": "Modeller",
+        "description": "Översikt av stora språkmodeller"
+      },
+      "10-rag": {
+        "title": "RAG",
+        "shortTitle": "RAG",
+        "description": "Retrieval-Augmented Generation"
+      },
+      "11-agents": {
+        "title": "Agenter",
+        "shortTitle": "Agenter",
+        "description": "LLM:er som använder verktyg"
+      },
+      "12-prompt-tuning": {
+        "title": "Prompt-tuning",
+        "shortTitle": "Tuning",
+        "description": "Gradientbaserad prompt-optimering"
+      },
+      "13-language-model-inversion": {
+        "title": "Modell-inversion",
+        "shortTitle": "Inversion",
+        "description": "Återskapa prompter från utdata"
+      },
+      "14-tooling": {
+        "title": "Verktyg",
+        "shortTitle": "Verktyg",
+        "description": "Prompt engineering-verktyg och IDE:er"
+      },
+      "15-miscellaneous": {
+        "title": "Övrigt",
+        "shortTitle": "Övrigt",
+        "description": "Ytterligare ämnen"
+      },
+      "16-resources": {
+        "title": "Resurser",
+        "shortTitle": "Resurser",
+        "description": "Bibliografi och produkter"
+      }
+    },
+    "footerTagline": "Prompt Engineering Guide - Svenska"
+  },
+  "languageSwitcher": {
+    "label": "Välj språk",
+    "current": "Aktuellt språk"
+  }
+}

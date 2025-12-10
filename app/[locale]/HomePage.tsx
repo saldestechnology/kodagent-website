@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   HiOutlineArrowRight,
@@ -18,7 +19,9 @@ import {
   HiOutlineX,
 } from "react-icons/hi";
 
-// --- Components ---
+import type { Locale } from "@/i18n.config";
+import type { Dictionary } from "./dictionaries";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
 
 function RedPen({
   children,
@@ -54,11 +57,13 @@ function AgentCard({
   title,
   description,
   badge,
+  readyNote,
 }: {
   icon: React.ElementType;
   title: string;
   description: string;
   badge?: string;
+  readyNote: string;
 }) {
   return (
     <div className="group border-b sm:border-r border-gray-200 p-6 sm:p-8 hover:bg-white transition-colors duration-300 relative h-full">
@@ -66,7 +71,7 @@ function AgentCard({
         className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block"
         aria-hidden="true"
       >
-        <RedPen>Ready</RedPen>
+        <RedPen>{readyNote}</RedPen>
       </div>
       <div className="mb-4 sm:mb-6 text-gray-800">
         <Icon className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true" />
@@ -92,12 +97,18 @@ function PricingCard({
   description,
   features,
   highlight = false,
+  perMonth,
+  selectPlan,
+  recommended,
 }: {
   tier: string;
   price: string;
   description: string;
   features: string[];
   highlight?: boolean;
+  perMonth: string;
+  selectPlan: string;
+  recommended: string;
 }) {
   return (
     <div
@@ -105,7 +116,7 @@ function PricingCard({
     >
       {highlight && (
         <div className="absolute top-4 right-4">
-          <RedPen>Recommended</RedPen>
+          <RedPen>{recommended}</RedPen>
         </div>
       )}
       <h3 className="font-swiss text-sm uppercase tracking-widest text-gray-500 mb-2">
@@ -115,7 +126,9 @@ function PricingCard({
         <span className="font-swiss font-bold text-3xl sm:text-4xl">
           {price}
         </span>
-        <span className="font-serif text-gray-500 ml-2 text-sm">/ month</span>
+        <span className="font-serif text-gray-500 ml-2 text-sm">
+          {perMonth}
+        </span>
       </div>
       <p className="font-serif text-gray-600 text-sm mb-6 sm:mb-8 min-h-[3rem]">
         {description}
@@ -145,13 +158,19 @@ function PricingCard({
             : "bg-transparent text-[#111] border-gray-300 hover:border-[#111]"
         }`}
       >
-        Select Plan
+        {selectPlan}
       </button>
     </div>
   );
 }
 
-export default function Home() {
+export default function HomePage({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: Locale;
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -161,7 +180,7 @@ export default function Home() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-[#111] focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:outline-none focus:ring-2 focus:ring-[#D02121]"
       >
-        Hoppa till huvudinnehall
+        {dict.nav.skipToContent}
       </a>
 
       {/* --- Header --- */}
@@ -169,9 +188,12 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between h-14 sm:h-16">
           {/* Logo */}
           <div className="pl-4 sm:pl-6 md:pl-8 flex items-center h-full">
-            <span className="font-swiss font-bold tracking-tighter text-lg sm:text-xl">
+            <Link
+              href={`/${locale}`}
+              className="font-swiss font-bold tracking-tighter text-lg sm:text-xl"
+            >
               KODAGENT<span className="text-[#D02121]">.</span>
-            </span>
+            </Link>
           </div>
 
           {/* Desktop Nav */}
@@ -180,35 +202,39 @@ export default function Home() {
               href="#problem"
               className="hover:text-[#D02121] transition-colors"
             >
-              The Trap
+              {dict.nav.theTrap}
             </a>
             <a
               href="#solution"
               className="hover:text-[#D02121] transition-colors"
             >
-              The Solution
+              {dict.nav.theSolution}
             </a>
             <a href="#book" className="hover:text-[#D02121] transition-colors">
-              The Book
+              {dict.nav.theBook}
             </a>
-            <a href="/guide" className="hover:text-[#D02121] transition-colors">
-              Guide
-            </a>
+            <Link
+              href={`/${locale}/guide`}
+              className="hover:text-[#D02121] transition-colors"
+            >
+              {dict.nav.guide}
+            </Link>
             <a
               href="#pricing"
               className="hover:text-[#D02121] transition-colors"
             >
-              Pricing
+              {dict.nav.pricing}
             </a>
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center pr-6 md:pr-8">
+          {/* Desktop CTA + Language Switcher */}
+          <div className="hidden md:flex items-center gap-4 pr-6 md:pr-8">
+            <LanguageSwitcher locale={locale} dict={dict} />
             <button
               type="button"
               className="bg-[#111] text-white px-4 lg:px-5 py-2 text-xs font-bold uppercase tracking-widest hover:bg-[#D02121] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D02121] focus:ring-offset-2"
             >
-              Get Access
+              {dict.nav.getAccess}
             </button>
           </div>
 
@@ -217,7 +243,7 @@ export default function Home() {
             type="button"
             className="md:hidden pr-4 sm:pr-6 h-full flex items-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D02121] focus:ring-inset"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? "Stang meny" : "Oppna meny"}
+            aria-label={isMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
@@ -241,25 +267,31 @@ export default function Home() {
         >
           <nav className="flex flex-col gap-6 text-xl font-bold pt-4">
             <a href="#problem" className="py-2 border-b border-gray-200">
-              The Trap
+              {dict.nav.theTrap}
             </a>
             <a href="#solution" className="py-2 border-b border-gray-200">
-              The Solution
+              {dict.nav.theSolution}
             </a>
             <a href="#book" className="py-2 border-b border-gray-200">
-              The Book
+              {dict.nav.theBook}
             </a>
-            <a href="/guide" className="py-2 border-b border-gray-200">
-              Guide
-            </a>
+            <Link
+              href={`/${locale}/guide`}
+              className="py-2 border-b border-gray-200"
+            >
+              {dict.nav.guide}
+            </Link>
             <a href="#pricing" className="py-2 border-b border-gray-200">
-              Pricing
+              {dict.nav.pricing}
             </a>
+            <div className="py-2 border-b border-gray-200">
+              <LanguageSwitcher locale={locale} dict={dict} />
+            </div>
             <button
               type="button"
               className="mt-4 bg-[#111] text-white px-6 py-4 text-sm font-bold uppercase tracking-widest w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D02121] focus:ring-offset-2"
             >
-              Get Access
+              {dict.nav.getAccess}
             </button>
           </nav>
         </div>
@@ -275,15 +307,13 @@ export default function Home() {
 
               <div className="relative z-10 max-w-2xl">
                 <h1 className="font-swiss font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] tracking-tighter mb-6 sm:mb-8">
-                  AI Speed. <br />
-                  Swedish <br />
-                  <span className="text-gray-400">Accountability.</span>
+                  {dict.hero.headline1} <br />
+                  {dict.hero.headline2} <br />
+                  <span className="text-gray-400">{dict.hero.headline3}</span>
                 </h1>
 
                 <p className="font-serif text-base sm:text-lg md:text-xl text-gray-600 max-w-md leading-relaxed mb-8 sm:mb-10">
-                  The antidote to vibe coding chaos. We provide the Swiss-army
-                  knife of AI agents, backed by a human expert who actually
-                  reads the code.
+                  {dict.hero.description}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
@@ -291,14 +321,14 @@ export default function Home() {
                     type="button"
                     className="bg-[#111] text-white px-6 sm:px-8 py-3 sm:py-4 text-xs font-bold uppercase tracking-widest hover:bg-[#D02121] transition-colors flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D02121] focus:ring-offset-2"
                   >
-                    Start Building{" "}
+                    {dict.hero.cta}{" "}
                     <HiOutlineArrowRight
                       className="w-4 h-4"
                       aria-hidden="true"
                     />
                   </button>
                   <div className="flex items-center gap-2">
-                    <RedPen>Now accepting 5 beta clients</RedPen>
+                    <RedPen>{dict.hero.betaNotice}</RedPen>
                   </div>
                 </div>
               </div>
@@ -319,27 +349,29 @@ export default function Home() {
 
                 <div className="relative z-10 bg-white p-4 sm:p-6 shadow-2xl border border-gray-200 max-w-[280px] sm:max-w-xs w-full">
                   <div className="font-mono text-xs text-gray-400 mb-2 border-b pb-2">
-                    /logs/production_error.log
+                    {dict.hero.errorLogPath}
                   </div>
                   <div className="font-mono text-xs text-red-500 mb-4">
-                    TypeError: undefined is not a function
+                    {dict.hero.errorMessage}
                     <br />
-                    at VibeCodedComponent.js:402
+                    {dict.hero.errorLocation}
                   </div>
                   <div className="absolute -right-4 sm:-right-6 -bottom-4 sm:-bottom-6 bg-[#FFFFE0] p-3 sm:p-4 shadow-md rotate-3 border border-gray-200">
                     <RedPen className="text-base sm:text-lg rotate-0">
-                      I&apos;ll fix this. <br /> - Johan
+                      {dict.hero.fixNote}
                     </RedPen>
                   </div>
                 </div>
               </div>
               <div className="bg-[#111] text-white p-4 sm:p-6">
                 <p className="font-swiss text-xs uppercase tracking-widest mb-1 text-gray-500">
-                  Current Status
+                  {dict.hero.statusLabel}
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 bg-[#D02121] rounded-full animate-pulse" />
-                  <span className="font-bold text-sm">30+ Agents Online</span>
+                  <span className="font-bold text-sm">
+                    {dict.hero.agentsOnline}
+                  </span>
                 </div>
               </div>
             </div>
@@ -350,15 +382,15 @@ export default function Home() {
         <section id="problem" className="border-b border-gray-200 bg-white">
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12">
             <div className="col-span-1 md:col-span-4 p-6 sm:p-8 md:p-12 border-b md:border-b-0 md:border-r border-gray-200">
-              <SectionLabel number="01" title="The Problem" />
+              <SectionLabel
+                number={dict.problem.sectionNumber}
+                title={dict.problem.sectionTitle}
+              />
               <h2 className="font-swiss font-bold text-2xl sm:text-3xl md:text-4xl leading-tight mb-4 sm:mb-6">
-                The Vibe Coding Trap
+                {dict.problem.headline}
               </h2>
               <p className="font-serif text-gray-600 leading-relaxed text-sm sm:text-base">
-                AI tools like Cursor and Lovable are incredible for prototypes.
-                But when complexity increases, the &quot;vibe&quot; breaks. You
-                get contradictory code, &quot;branch chaos&quot;, and a product
-                you can&apos;t ship.
+                {dict.problem.description}
               </p>
             </div>
             <div className="col-span-1 md:col-span-8 grid grid-cols-1 sm:grid-cols-2">
@@ -370,13 +402,12 @@ export default function Home() {
                   />
                 </div>
                 <h3 className="font-swiss font-bold text-base sm:text-lg mb-2">
-                  The &quot;Almost Right&quot; Limit
+                  {dict.problem.limitTitle}
                 </h3>
                 <p className="font-serif text-sm text-gray-600 mb-4">
-                  66% of developers spend more time fixing AI code than they
-                  saved writing it.
+                  {dict.problem.limitDescription}
                 </p>
-                <RedPen>You are here</RedPen>
+                <RedPen>{dict.problem.limitNote}</RedPen>
               </div>
               <div className="p-8 sm:p-12">
                 <div className="mb-4 sm:mb-6 text-[#111]">
@@ -386,12 +417,10 @@ export default function Home() {
                   />
                 </div>
                 <h3 className="font-swiss font-bold text-base sm:text-lg mb-2">
-                  The Kodagent Standard
+                  {dict.problem.standardTitle}
                 </h3>
                 <p className="font-serif text-sm text-gray-600">
-                  Structured evaluation. We don&apos;t just generate candidates;
-                  we verify them against enterprise standards (SAS, IKEA,
-                  Ericsson).
+                  {dict.problem.standardDescription}
                 </p>
               </div>
             </div>
@@ -406,18 +435,16 @@ export default function Home() {
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12">
             <div className="col-span-1 md:col-span-5 p-8 sm:p-12 md:p-16 lg:p-20 flex flex-col justify-center border-b md:border-b-0 md:border-r border-gray-800">
               <div className="inline-block border border-white/20 px-3 py-1 text-[10px] uppercase tracking-widest font-swiss mb-4 sm:mb-6 self-start">
-                The Manual
+                {dict.book.badge}
               </div>
               <h2 className="font-serif italic text-3xl sm:text-4xl md:text-5xl mb-4 sm:mb-6">
-                &quot;Thinking With AI&quot;
+                {dict.book.title}
               </h2>
               <h3 className="font-swiss font-bold text-lg sm:text-xl mb-6 sm:mb-8 text-gray-400">
-                How to Avoid Cognitive Offloading
+                {dict.book.subtitle}
               </h3>
               <p className="font-swiss text-sm text-gray-400 leading-relaxed mb-8 sm:mb-10 max-w-md">
-                106 pages on calibrated reasoning. The book argues that AI tools
-                generate candidates, but humans must evaluate them. This is the
-                philosophy behind Kodagent.
+                {dict.book.description}
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
@@ -425,10 +452,10 @@ export default function Home() {
                   type="button"
                   className="bg-white text-black px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#D02121] hover:text-white transition-colors w-full sm:w-auto text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D02121] focus:ring-offset-2"
                 >
-                  Download Free PDF
+                  {dict.book.cta}
                 </button>
                 <span className="font-swiss text-xs text-gray-500">
-                  Read first. Hire later.
+                  {dict.book.readFirst}
                 </span>
               </div>
             </div>
@@ -437,21 +464,21 @@ export default function Home() {
               <div className="relative w-56 sm:w-64 h-72 sm:h-80 bg-[#F7F7F5] shadow-2xl flex flex-col p-4 sm:p-6 items-center text-center rotate-3 hover:rotate-0 transition-transform duration-500">
                 <div className="flex-1 flex flex-col justify-center items-center w-full border border-black/10">
                   <span className="font-swiss text-[10px] uppercase tracking-widest mb-4 text-black">
-                    Johan Öhman Saldes
+                    {dict.book.author}
                   </span>
                   <h4 className="font-serif text-xl sm:text-2xl text-black leading-none mb-1">
-                    Thinking
+                    {dict.book.bookTitle1}
                   </h4>
                   <h4 className="font-serif text-xl sm:text-2xl text-black leading-none mb-1 italic">
-                    With
+                    {dict.book.bookTitle2}
                   </h4>
                   <h4 className="font-serif text-xl sm:text-2xl text-black leading-none">
-                    AI
+                    {dict.book.bookTitle3}
                   </h4>
                 </div>
                 <div className="w-full pt-4 border-t border-black/10 flex justify-between items-end">
                   <span className="text-[9px] font-swiss text-gray-500">
-                    First Edition
+                    {dict.book.edition}
                   </span>
                   <div className="w-5 h-5 sm:w-6 sm:h-6 bg-[#D02121]" />
                 </div>
@@ -459,7 +486,7 @@ export default function Home() {
 
               <div className="absolute bottom-6 sm:bottom-10 right-6 sm:right-10">
                 <RedPen className="text-white/80 text-xl sm:text-2xl">
-                  &quot;The Theory&quot;
+                  {dict.book.theoryNote}
                 </RedPen>
               </div>
             </div>
@@ -469,19 +496,22 @@ export default function Home() {
         {/* --- Solution / Agents Grid --- */}
         <section id="solution" className="border-b border-gray-200">
           <div className="max-w-[1440px] mx-auto p-6 sm:p-8 md:p-12 pb-0">
-            <SectionLabel number="02" title="The Tool Kit" />
+            <SectionLabel
+              number={dict.solution.sectionNumber}
+              title={dict.solution.sectionTitle}
+            />
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
               <h2 className="font-swiss font-bold text-2xl sm:text-3xl md:text-4xl max-w-xl">
-                30+ Specialized Agents. <br />
+                {dict.solution.headline} <br />
                 <span className="font-serif italic font-normal text-gray-500">
-                  Managed by one expert.
+                  {dict.solution.subheadline}
                 </span>
               </h2>
               <div className="font-swiss text-xs text-left md:text-right">
                 <div className="text-gray-400 uppercase tracking-widest mb-1">
-                  System Status
+                  {dict.solution.statusLabel}
                 </div>
-                <div>All Systems Operational</div>
+                <div>{dict.solution.statusValue}</div>
               </div>
             </div>
           </div>
@@ -490,47 +520,51 @@ export default function Home() {
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-gray-200">
             <AgentCard
               icon={HiOutlineTemplate}
-              title="Frontend Architect"
-              description="React, Next.js, Vue. Built with accessibility (a11y) as a first principle, not an afterthought."
-              badge="Style: Precision"
+              title={dict.solution.agents.frontend.title}
+              description={dict.solution.agents.frontend.description}
+              badge={dict.solution.agents.frontend.badge}
+              readyNote={dict.solution.readyNote}
             />
             <AgentCard
               icon={HiOutlineDatabase}
-              title="Backend Core"
-              description="Node.js, Go, Rust. Optimized for scale using lessons learned at IKEA and Ericsson."
-              badge="Style: Robust"
+              title={dict.solution.agents.backend.title}
+              description={dict.solution.agents.backend.description}
+              badge={dict.solution.agents.backend.badge}
+              readyNote={dict.solution.readyNote}
             />
             <AgentCard
               icon={HiOutlineChip}
-              title="DevOps Handler"
-              description="Docker, Kubernetes, Terraform. We set up the pipeline so you don't have to fight config files."
+              title={dict.solution.agents.devops.title}
+              description={dict.solution.agents.devops.description}
+              readyNote={dict.solution.readyNote}
             />
             <AgentCard
               icon={HiOutlineSearch}
-              title="QA Sentry"
-              description="Automated testing and security scanning. Catches the bugs that 'vibe coding' misses."
+              title={dict.solution.agents.qa.title}
+              description={dict.solution.agents.qa.description}
+              readyNote={dict.solution.readyNote}
             />
             <AgentCard
               icon={HiOutlineCode}
-              title="E-commerce Template"
-              description="Pre-built structure for high-conversion retail. Not a generic theme, a sales engine."
-              badge="Ready to deploy"
+              title={dict.solution.agents.ecommerce.title}
+              description={dict.solution.agents.ecommerce.description}
+              badge={dict.solution.agents.ecommerce.badge}
+              readyNote={dict.solution.readyNote}
             />
             <AgentCard
               icon={HiOutlineDocumentText}
-              title="Figma Reader"
-              description="Translates design files directly into component structure with pixel-perfect accuracy."
+              title={dict.solution.agents.figma.title}
+              description={dict.solution.agents.figma.description}
+              readyNote={dict.solution.readyNote}
             />
             <div className="col-span-1 sm:col-span-2 bg-[#F9F9F9] p-6 sm:p-8 border-b sm:border-r border-gray-200 flex flex-col justify-center items-center text-center">
               <div className="mb-4">
                 <RedPen className="text-2xl sm:text-3xl">
-                  And the Human Backup
+                  {dict.solution.humanBackup.title}
                 </RedPen>
               </div>
               <p className="font-serif text-gray-600 max-w-sm text-sm">
-                When the agents get stuck (and they will), you have direct
-                access to a Swedish senior developer. No chatbots. No tickets
-                into the void.
+                {dict.solution.humanBackup.description}
               </p>
             </div>
           </div>
@@ -540,53 +574,52 @@ export default function Home() {
         <section id="pricing" className="border-b border-gray-200 bg-white">
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
             <div className="col-span-1 lg:col-span-3 p-6 sm:p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-gray-200">
-              <SectionLabel number="03" title="Investment" />
+              <SectionLabel
+                number={dict.pricing.sectionNumber}
+                title={dict.pricing.sectionTitle}
+              />
               <h2 className="font-swiss font-bold text-2xl sm:text-3xl mb-4 sm:mb-6">
-                Simple, transparent pricing.
+                {dict.pricing.headline}
               </h2>
               <p className="font-serif text-gray-600 text-sm mb-6 sm:mb-8">
-                Choose between pure access or managed support. Cancel anytime.
+                {dict.pricing.description}
               </p>
               <div className="font-swiss text-xs text-gray-400">
-                <p className="uppercase tracking-widest mb-2">Currency</p>
-                <p>SEK (Swedish Krona)</p>
+                <p className="uppercase tracking-widest mb-2">
+                  {dict.pricing.currencyLabel}
+                </p>
+                <p>{dict.pricing.currency}</p>
               </div>
             </div>
 
             <div className="col-span-1 lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
               <PricingCard
-                tier="Solo"
-                price="2,900"
-                description="For self-starters who need the tools but not the hand-holding."
-                features={[
-                  "Access to 30+ Agents",
-                  "All Templates",
-                  "Documentation",
-                  "Community Access",
-                ]}
+                tier={dict.pricing.tiers.solo.name}
+                price={dict.pricing.tiers.solo.price}
+                description={dict.pricing.tiers.solo.description}
+                features={dict.pricing.tiers.solo.features}
+                perMonth={dict.pricing.perMonth}
+                selectPlan={dict.pricing.selectPlan}
+                recommended={dict.pricing.recommended}
               />
               <PricingCard
-                tier="Pro"
-                price="5,900"
-                description="The sweet spot. Agents plus async expert support when you get stuck."
+                tier={dict.pricing.tiers.pro.name}
+                price={dict.pricing.tiers.pro.price}
+                description={dict.pricing.tiers.pro.description}
                 highlight={true}
-                features={[
-                  "Everything in Solo",
-                  "Hosted Environment",
-                  "Async Human Support",
-                  "Code Reviews",
-                ]}
+                features={dict.pricing.tiers.pro.features}
+                perMonth={dict.pricing.perMonth}
+                selectPlan={dict.pricing.selectPlan}
+                recommended={dict.pricing.recommended}
               />
               <PricingCard
-                tier="Business"
-                price="9,900"
-                description="Full peace of mind for revenue-generating businesses."
-                features={[
-                  "Everything in Pro",
-                  "Priority Support",
-                  "Architecture Consulting",
-                  "Emergency Fixes",
-                ]}
+                tier={dict.pricing.tiers.business.name}
+                price={dict.pricing.tiers.business.price}
+                description={dict.pricing.tiers.business.description}
+                features={dict.pricing.tiers.business.features}
+                perMonth={dict.pricing.perMonth}
+                selectPlan={dict.pricing.selectPlan}
+                recommended={dict.pricing.recommended}
               />
             </div>
           </div>
@@ -596,14 +629,16 @@ export default function Home() {
         <section className="bg-[#F7F7F5] border-b border-gray-200">
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2">
             <div className="p-8 sm:p-12 md:p-16 lg:p-20 border-b md:border-b-0 md:border-r border-gray-200 flex flex-col justify-center">
-              <SectionLabel number="04" title="The Architect" />
+              <SectionLabel
+                number={dict.founder.sectionNumber}
+                title={dict.founder.sectionTitle}
+              />
               <h2 className="font-swiss font-bold text-2xl sm:text-3xl mb-6 sm:mb-8">
-                &quot;I sell my experience so you don&apos;t have to learn the
-                hard way.&quot;
+                {dict.founder.quote}
               </h2>
               <div className="space-y-4 sm:space-y-6 font-serif text-gray-600 leading-relaxed max-w-md text-sm sm:text-base">
                 <p>
-                  I am Johan Öhman Saldes. With 15+ years at companies like{" "}
+                  {dict.founder.bio1}{" "}
                   <span className="font-swiss font-bold text-black text-xs uppercase mx-1">
                     SAS
                   </span>
@@ -611,21 +646,17 @@ export default function Home() {
                   <span className="font-swiss font-bold text-black text-xs uppercase mx-1">
                     IKEA
                   </span>
-                  , and{" "}
+                  , och{" "}
                   <span className="font-swiss font-bold text-black text-xs uppercase mx-1">
                     Ericsson
                   </span>
-                  , I&apos;ve seen what breaks in production.
+                  , {dict.founder.bio2}
                 </p>
+                <p>{dict.founder.bio3}</p>
                 <p>
-                  As a university lecturer, I&apos;ve taught hundreds of
-                  students how to code. I know exactly where beginners get
-                  stuck.
-                </p>
-                <p>
-                  Kodagent is my answer to the AI hype: <br />
+                  {dict.founder.bio4} <br />
                   <span className="text-[#111] italic font-medium">
-                    Use the robots, but trust the human.
+                    {dict.founder.bio5}
                   </span>
                 </p>
               </div>
@@ -653,13 +684,14 @@ export default function Home() {
                     <rect width="4" height="12" x="2" y="9" />
                     <circle cx="4" cy="4" r="2" />
                   </svg>
-                  LinkedIn
+                  {dict.founder.linkedin}
                 </a>
                 <a
                   href="mailto:kontakt@kodagent.se"
                   className="flex items-center gap-2 hover:text-[#D02121] transition-colors"
                 >
-                  <HiOutlineMail className="w-4 h-4" aria-hidden="true" /> Email
+                  <HiOutlineMail className="w-4 h-4" aria-hidden="true" />{" "}
+                  {dict.founder.email}
                 </a>
               </div>
             </div>
@@ -668,14 +700,14 @@ export default function Home() {
               <div className="absolute inset-0 flex items-center justify-center p-6">
                 <div className="w-56 sm:w-64 h-56 sm:h-64 border-[1px] border-[#111] bg-[#F7F7F5] p-4 sm:p-6 relative shadow-lg">
                   <div className="absolute -top-3 -left-3 bg-[#D02121] text-white px-2 py-1 font-swiss text-[10px] uppercase">
-                    Status: Online
+                    {dict.founder.status}
                   </div>
                   <div className="h-full flex flex-col justify-between font-mono text-[10px] text-gray-500">
                     <div>
-                      {"// Johan.config"}
-                      <br /> Experience: 15_Years;
-                      <br /> Location: Sweden;
-                      <br /> Role: Architect;
+                      {dict.founder.configComment}
+                      <br /> {dict.founder.experience}
+                      <br /> {dict.founder.location}
+                      <br /> {dict.founder.role}
                     </div>
                     <div className="text-center opacity-20">
                       <HiOutlineTerminal
@@ -683,7 +715,9 @@ export default function Home() {
                         aria-hidden="true"
                       />
                     </div>
-                    <div className="border-t pt-2">{">"} Awaiting Input...</div>
+                    <div className="border-t pt-2">
+                      {dict.founder.awaitingInput}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -700,39 +734,45 @@ export default function Home() {
               KODAGENT<span className="text-[#D02121]">.</span>
             </span>
             <p className="font-serif text-gray-500 max-w-xs mb-6 sm:mb-8 text-sm">
-              Industrial grade AI development for Swedish business.
+              {dict.footer.tagline}
             </p>
             <div className="font-swiss text-[10px] uppercase tracking-widest text-gray-600">
-              © 2025 Kodagent AB. Gothenburg, Sweden.
+              {dict.footer.copyright}
             </div>
           </div>
 
           <div>
             <h4 className="font-swiss text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6 text-gray-400">
-              Sitemap
+              {dict.footer.sitemap}
             </h4>
             <ul className="space-y-3 sm:space-y-4 font-swiss text-sm text-gray-300">
               <li>
-                <a href="/" className="hover:text-white transition-colors">
-                  Home
-                </a>
+                <Link
+                  href={`/${locale}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {dict.footer.home}
+                </Link>
               </li>
               <li>
                 <a href="#book" className="hover:text-white transition-colors">
-                  The Book
+                  {dict.footer.theBook}
                 </a>
               </li>
               <li>
-                <a href="/guide" className="hover:text-white transition-colors">
-                  Prompt Guide
-                </a>
+                <Link
+                  href={`/${locale}/guide`}
+                  className="hover:text-white transition-colors"
+                >
+                  {dict.footer.promptGuide}
+                </Link>
               </li>
               <li>
                 <a
                   href="#solution"
                   className="hover:text-white transition-colors"
                 >
-                  Services
+                  {dict.footer.services}
                 </a>
               </li>
               <li>
@@ -740,7 +780,7 @@ export default function Home() {
                   href="#pricing"
                   className="hover:text-white transition-colors"
                 >
-                  Pricing
+                  {dict.footer.pricing}
                 </a>
               </li>
             </ul>
@@ -748,7 +788,7 @@ export default function Home() {
 
           <div>
             <h4 className="font-swiss text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6 text-gray-400">
-              Legal
+              {dict.footer.legal}
             </h4>
             <ul className="space-y-3 sm:space-y-4 font-swiss text-sm text-gray-300">
               <li>
@@ -756,12 +796,12 @@ export default function Home() {
                   href="/privacy"
                   className="hover:text-white transition-colors"
                 >
-                  Privacy Policy
+                  {dict.footer.privacy}
                 </a>
               </li>
               <li>
                 <a href="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
+                  {dict.footer.terms}
                 </a>
               </li>
               <li>
@@ -769,7 +809,7 @@ export default function Home() {
                   href="/cookies"
                   className="hover:text-white transition-colors"
                 >
-                  Cookie Settings
+                  {dict.footer.cookies}
                 </a>
               </li>
             </ul>
